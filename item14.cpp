@@ -69,7 +69,7 @@ int main()
     v2.reserve(1);
     v2.emplace_back(&b);
     v2.emplace_back(&b); // v2 reallocates
-    assert(a.moves == 0 && a.copies == 1);
+    assert(b.moves == 0 && b.copies == 1);
 
 
     static_assert(noexcept(f()));
