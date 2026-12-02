@@ -36,10 +36,12 @@ struct ThrowingMove { // same, but move ctor lacks noexcept
         : c(o.c) { ++c->copies; }
     ThrowingMove(ThrowingMove&& o)
         : c(o.c) { ++c->moves; }
+    ThrowingMove& operator=(const ThrowingMove& o) { ++c->copies; c = o.c; return *this; }
+    ThrowingMove& operator=(ThrowingMove&& o) { ++c->moves; c = o.c; return *this; }
 };
 
-void f() noexcept;
-void g();
+void f() noexcept {}
+void g() {}
 
 template<typename T>
 void MySwap(T& a, T& b) noexcept(noexcept(std::swap(a, b)))

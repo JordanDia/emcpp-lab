@@ -7,7 +7,7 @@ struct Widget
 
 std::vector<bool> features(const Widget& w)
 {
-    return std::vector<bool>(5, true);
+    return std::vector<bool>(6, true);
 }
 
 int main()

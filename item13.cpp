@@ -9,11 +9,12 @@
 #include <cassert>
 #include <tuple>
 #include <cstdint>
+#include <algorithm>
 
 template<typename C, typename V>
 auto GetIt(const C& container, const V& targetVal)
 {
-    auto it = std::find(std::cbegin(container), std::cend(container), targetVal)
+    auto it = std::find(std::cbegin(container), std::cend(container), targetVal);
     return it;
 }
 
